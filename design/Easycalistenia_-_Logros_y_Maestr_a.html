@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="mobile_tab" name="shell-type"/>
+<style>
+  @layer base {
+    html, body { width: 100vw; margin: 0; padding: 0; }
+    body { overscroll-behavior: none; }
+    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    main>:first-child { margin-top: 0 !important; }
+    main>:last-child { margin-bottom: 0 !important; }
+  }
+  ::-webkit-scrollbar { display: none; }
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "primary": "#000000",
+          "surface-bright": "#f7f9fb",
+          "on-secondary": "#ffffff",
+          "surface-container": "#eceef0",
+          "on-error": "#ffffff",
+          "secondary": "#006c49",
+          "tertiary-fixed-dim": "#4cd7f6",
+          "on-tertiary-fixed": "#001f26",
+          "tertiary-container": "#001f26",
+          "surface-container-highest": "#e0e3e5",
+          "on-surface-variant": "#45464d",
+          "on-tertiary": "#ffffff",
+          "on-background": "#191c1e",
+          "inverse-on-surface": "#eff1f3",
+          "on-secondary-fixed-variant": "#005236",
+          "on-tertiary-container": "#0090a9",
+          "on-tertiary-fixed-variant": "#004e5c",
+          "secondary-container": "#6cf8bb",
+          "secondary-fixed-dim": "#4edea3",
+          "error": "#ba1a1a",
+          "surface-variant": "#e0e3e5",
+          "background": "#f7f9fb",
+          "on-secondary-container": "#00714d",
+          "on-primary-container": "#7c839b",
+          "tertiary": "#000000",
+          "outline": "#76777d",
+          "primary-fixed-dim": "#bec6e0",
+          "on-secondary-fixed": "#002113",
+          "secondary-fixed": "#6ffbbe",
+          "inverse-primary": "#bec6e0",
+          "surface-container-high": "#e6e8ea",
+          "on-primary-fixed-variant": "#3f465c",
+          "primary-container": "#131b2e",
+          "on-primary-fixed": "#131b2e",
+          "surface": "#f7f9fb",
+          "inverse-surface": "#2d3133",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "outline-variant": "#c6c6cd",
+          "surface-tint": "#565e74",
+          "surface-dim": "#d8dadc",
+          "primary-fixed": "#dae2fd",
+          "surface-container-lowest": "#ffffff",
+          "on-primary": "#ffffff",
+          "on-surface": "#191c1e",
+          "tertiary-fixed": "#acedff",
+          "surface-container-low": "#f2f4f6"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "margin": "2rem",
+          "gutter": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-md": "1rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem"
+        },
+        "fontFamily": {
+          "headline-xl": ["Inter"],
+          "body-lg": ["Inter"],
+          "body-md": ["Inter"],
+          "body-sm": ["Inter"],
+          "label-md": ["Inter"],
+          "headline-sm": ["Inter"],
+          "headline-md": ["Inter"],
+          "headline-lg": ["Inter"],
+          "label-sm": ["Inter"]
+        },
+        "fontSize": {
+          "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+          "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+          "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+          "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+          "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+          "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+          "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+          "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600"}]
+        }
+      }
+    }
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+  body {
+    min-height: max(884px, 100dvh);
+  }
+</style>
+</head>
+<body class="bg-[#f7f9fb] text-[#191c1e] font-body-md flex flex-col min-h-screen">
+<header class="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100 pt-safe">
+<div class="h-16 px-margin flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-label-sm text-gray-500 uppercase tracking-wider">Acumulación - Sem 2</span>
+<h1 class="text-headline-sm text-black font-headline-md">Easycalistenia Logros Y Maestría</h1>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="px-space-sm py-space-xs rounded-full bg-emerald-50 border border-emerald-200 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-label-sm text-emerald-700 font-bold">94%</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header>
+<main class="flex flex-col relative w-full px-margin pt-24 pb-28 bg-[#f7f9fb] flex-grow">
+<div class="flex flex-col w-full gap-space-lg pb-space-xl">
+<!-- 1. RAI & Internalization Phase Header Card -->
+<section class="flex flex-col bg-white rounded-xl p-space-lg relative overflow-hidden shadow-sm border border-gray-100">
+<div class="absolute -right-10 -top-10 w-36 h-36 bg-emerald-100/50 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="p-2 rounded-lg bg-emerald-50 text-emerald-600 material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="text-label-sm text-gray-500 uppercase tracking-wider">Teoría de la Autodeterminación</span>
+</div>
+<span class="text-label-sm px-space-sm py-1 rounded-full bg-emerald-100 text-emerald-800 font-medium">Fase Integrada</span>
+</div>
+<div class="flex items-baseline justify-between mb-space-md">
+<div>
+<h2 class="text-headline-md text-black font-headline-md">Índice de Autonomía Relativa</h2>
+<p class="text-body-sm text-gray-600">Motivación intrínseca pura consolidada en tu práctica.</p>
+</div>
+<div class="text-right">
+<span class="text-3xl font-bold text-emerald-600">+18.4</span>
+<span class="block text-label-sm text-gray-500">RAI Score</span>
+</div>
+</div>
+<!-- Internalization Progress Bar -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-label-sm">
+<span class="text-gray-500">Regulación Externa</span>
+<span class="text-gray-500">Introyectada</span>
+<span class="text-gray-500">Identificada</span>
+<span class="text-emerald-700 font-bold">Integrada</span>
+</div>
+<div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden flex">
+<div class="h-full bg-gray-300 w-[5%]"></div>
+<div class="h-full bg-gray-300 w-[10%]"></div>
+<div class="h-full bg-emerald-300 w-[25%]"></div>
+<div class="h-full bg-emerald-500 flex-grow"></div>
+</div>
+</div>
+</section>
+<!-- 2. Biomechanical Mastery Milestones -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-headline-md text-black font-headline-md">Maestría Biomecánica</h2>
+<p class="text-body-sm text-gray-600">Hitos validados bajo criterios estrictos de ejecución.</p>
+</div>
+<span class="text-label-sm text-emerald-600 font-bold">5 / 8 Patrones</span>
+</div>
+<div class="grid grid-cols-1 gap-space-sm">
+<!-- Milestone Card 1 -->
+<div class="bg-white rounded-xl p-space-md flex items-center justify-between shadow-sm border border-gray-100">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-body-lg text-black font-headline-md">Dominada Estricta Pronada</h3>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-100 text-emerald-800 font-medium">Tirón</span>
+</div>
+<p class="text-body-sm text-gray-600">25 reps • Sin balanceo • Pausa supina</p>
+<span class="text-[10px] text-emerald-600 mt-1 block font-medium">Consolidado el 12 Oct • Rango Completo</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+</div>
+<!-- Milestone Card 2 -->
+<div class="bg-white rounded-xl p-space-md flex items-center justify-between shadow-sm border border-gray-100">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-cyan-50 flex items-center justify-center text-cyan-600">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">accessibility_new</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-body-lg text-black font-headline-md">Flexión Pseudo-Planche</h3>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-cyan-100 text-cyan-800 font-medium">Empuje</span>
+</div>
+<p class="text-body-sm text-gray-600">Lean avanzado • 15 reps limpias</p>
+<span class="text-[10px] text-cyan-600 mt-1 block font-medium">Consolidado el 02 Nov • Protacción escapular</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-cyan-50 flex items-center justify-center text-cyan-600">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+</div>
+<!-- Milestone Card 3 (Locked / In Progress) -->
+<div class="bg-gray-50 rounded-xl p-space-md flex items-center justify-between border border-gray-200">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-gray-200 flex items-center justify-center text-gray-500">
+<span class="material-symbols-outlined text-[24px]">lock</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-body-lg text-black font-headline-md">Front Lever Tuck</h3>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-gray-200 text-gray-700 font-medium">Core / Tirón</span>
+</div>
+<p class="text-body-sm text-gray-600">Progreso actual: 18s / 30s objetivo</p>
+<div class="w-32 h-1.5 bg-gray-200 rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-emerald-500 w-[60%]"></div>
+</div>
+</div>
+</div>
+<span class="text-label-sm text-gray-700 font-bold">60%</span>
+</div>
+</div>
+</section>
+<!-- 3. Connective Health & Tissue Adaptation -->
+<section class="flex flex-col bg-white rounded-xl p-space-lg gap-space-md shadow-sm border border-gray-100">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-headline-md text-black font-headline-md">Salud Conectiva y Tejidos</h2>
+<p class="text-body-sm text-gray-600">Adaptación tendinosa y gestión de sobreuso.</p>
+</div>
+<span class="material-symbols-outlined text-emerald-600 text-[24px]">shield</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-gray-50 p-space-md rounded-lg flex flex-col justify-between border border-gray-100">
+<span class="text-label-sm text-gray-500">TUT Isométrico Acumulado</span>
+<div>
+<span class="text-2xl font-bold text-black block mt-2">42.5 <span class="text-body-sm text-emerald-600 font-normal">min</span></span>
+<span class="text-[10px] text-gray-500">Últimos 30 días</span>
+</div>
+</div>
+<div class="bg-gray-50 p-space-md rounded-lg flex flex-col justify-between border border-gray-100">
+<span class="text-label-sm text-gray-500">Estabilidad Tendinosa</span>
+<div>
+<span class="text-2xl font-bold text-emerald-600 block mt-2">Óptima</span>
+<span class="text-[10px] text-gray-500">Cero alertas de sobreuso</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Volitional Consistency & Self-Regulation -->
+<section class="flex flex-col bg-white rounded-xl p-space-lg gap-space-md shadow-sm border border-gray-100">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-headline-md text-black font-headline-md">Consistencia Volitiva</h2>
+<p class="text-body-sm text-gray-600">Ciclos de acumulación sin motivación externa coercitiva.</p>
+</div>
+<span class="material-symbols-outlined text-cyan-600 text-[24px]">balance</span>
+</div>
+<div class="flex items-center justify-between bg-gray-50 p-space-md rounded-lg border border-gray-100">
+<div class="flex flex-col">
+<span class="text-body-lg text-black font-headline-md">14 Semanas Limpias</span>
+<span class="text-body-sm text-gray-600">Autorregulación de intensidad aplicada con éxito.</span>
+</div>
+<div class="w-14 h-14 rounded-full bg-cyan-50 flex items-center justify-center text-cyan-600">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+</div>
+</section>
+<!-- 5. Self-Reflection & Competence Celebration Card -->
+<section class="flex flex-col bg-white rounded-xl p-space-lg gap-space-md border border-emerald-200 shadow-md relative overflow-hidden">
+<div class="absolute right-0 bottom-0 w-48 h-48 bg-emerald-50 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex items-center gap-space-sm relative z-10">
+<span class="material-symbols-outlined text-emerald-600 text-[22px]" style="font-variation-settings: 'FILL' 1;">celebration</span>
+<h2 class="text-headline-md text-black font-headline-md">Maestría Interna</h2>
+</div>
+<p class="text-body-md text-gray-700 leading-relaxed relative z-10">
+        "La verdadera maestría no se mide en medallas vacías, sino en la profundidad de tu competencia corporal y el entendimiento biomecánico de cada movimiento."
+      </p>
+<div class="flex items-center justify-between pt-2 relative z-10">
+<span class="text-label-sm text-emerald-700 font-bold">Reflexión Activa completada</span>
+<button class="px-space-md py-2 rounded-lg bg-black text-white text-label-md font-medium hover:bg-gray-800 transition-colors shadow-sm">
+          Registrar Nota de Dominio
+        </button>
+</div>
+</section>
+</div>
+</main>
+<nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-white/90 backdrop-blur-xl border-t border-gray-200">
+<div class="flex justify-around items-center h-20 px-space-xs">
+<a class="flex flex-col items-center justify-center gap-1 w-14 h-16 rounded-xl text-gray-500 hover:text-black transition-all" data-path="hoy" href="#">
+<span class="material-symbols-outlined text-[20px]">today</span>
+<span class="text-[10px] leading-tight">Hoy</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-14 h-16 rounded-xl text-gray-500 hover:text-black transition-all" data-path="progreso" href="#">
+<span class="material-symbols-outlined text-[20px]">stairs</span>
+<span class="text-[10px] leading-tight">Progresión</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-14 h-16 rounded-xl text-gray-500 hover:text-black transition-all" data-path="entrenar" href="#">
+<span class="material-symbols-outlined text-[20px]">fitness_center</span>
+<span class="text-[10px] leading-tight">Entrenar</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-14 h-16 rounded-xl text-gray-500 hover:text-black transition-all" data-path="educar" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span class="text-[10px] leading-tight">Educar</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-14 h-16 rounded-xl text-gray-500 hover:text-black transition-all" data-path="comunidad" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span class="text-[10px] leading-tight">Comunidad</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-14 h-16 rounded-xl text-gray-500 hover:text-black transition-all" data-path="logros" href="#">
+<span class="material-symbols-outlined text-[20px]">trophy</span>
+<span class="text-[10px] leading-tight">Logros</span>
+</a>
+</div>
+</nav>
+</body></html>

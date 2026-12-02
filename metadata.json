@@ -1,0 +1,6 @@
+{
+  "name": "Easycalistenia",
+  "description": "Plataforma de entrenamiento de calistenia basada en progresión biomecánica, periodización ondulante diaria (DUP), teoría de la autodeterminación y análisis nutricional por IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
