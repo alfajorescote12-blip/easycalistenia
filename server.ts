@@ -7,7 +7,7 @@ import { GoogleGenAI, Type } from '@google/genai';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -24,24 +24,47 @@ function getGeminiClient(): GoogleGenAI | null {
   });
 }
 
-// Modelo configurable: GEMINI_MODEL en .env. Si el modelo principal no existe
-// para tu clave, se prueba el de respaldo.
-const PRIMARY_MODEL = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
-const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.8-flash';
+// Modelos de IA, en orden de preferencia. Se pueden cambiar en .env:
+//   GEMINI_MODEL="..."              (principal)
+//   GEMINI_FALLBACK_MODELS="a,b,c"  (respaldos, separados por coma)
+// Si un modelo no existe para la clave, está saturado o sin cuota, se prueba el siguiente.
+const MODEL_CHAIN = [
+  process.env.GEMINI_MODEL || 'gemini-4-hydrogen',
+  ...(process.env.GEMINI_FALLBACK_MODELS || 'gemini-3.5-flash-lite,gemini-flash-lite-latest,gemini-3.8-flash')
+    .split(',')
+    .map((m) => m.trim())
+    .filter(Boolean),
+].filter((m, i, all) => all.indexOf(m) === i);
+
+const RETRYABLE =
+  /not.?found|404|not supported|unknown model|503|UNAVAILABLE|high demand|overloaded|429|RESOURCE_EXHAUSTED|timed? ?out|deadline/i;
+
+const PER_MODEL_TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS) || 30000;
 
 async function generateWithFallback(
   ai: GoogleGenAI,
   request: Omit<Parameters<GoogleGenAI['models']['generateContent']>[0], 'model'>,
 ) {
-  try {
-    return await ai.models.generateContent({ ...request, model: PRIMARY_MODEL });
-  } catch (error) {
-    const msg = error instanceof Error ? error.message : String(error);
-    const notFound = /not.?found|404|not supported|unknown model/i.test(msg);
-    if (!notFound || FALLBACK_MODEL === PRIMARY_MODEL) throw error;
-    console.warn(`Modelo ${PRIMARY_MODEL} no disponible; usando ${FALLBACK_MODEL}.`);
-    return await ai.models.generateContent({ ...request, model: FALLBACK_MODEL });
+  let lastError: unknown;
+  for (const model of MODEL_CHAIN) {
+    try {
+      return await Promise.race([
+        ai.models.generateContent({ ...request, model }),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error(`timeout: ${model} tardó más de ${PER_MODEL_TIMEOUT_MS / 1000}s`)), PER_MODEL_TIMEOUT_MS),
+        ),
+      ]);
+    } catch (error) {
+      lastError = error;
+      const msg = error instanceof Error ? error.message : String(error);
+      if (!RETRYABLE.test(msg)) throw error;
+      console.warn(`Modelo ${model} no disponible (${msg.slice(0, 80)}); probando el siguiente.`);
+    }
   }
+  throw new Error(
+    'La IA de Google está saturada en este momento. Intenta de nuevo en unos minutos.' +
+      (lastError instanceof Error ? ` (${lastError.message.slice(0, 120)})` : ''),
+  );
 }
 
 async function startServer() {
