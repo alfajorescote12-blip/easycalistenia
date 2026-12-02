@@ -3,6 +3,7 @@ import type { ChangeEvent } from 'react';
 import { SAMPLE_MEAL_IMAGE_PATH } from '../data/programData';
 import type { MealAnalysisResult, RankingEntry } from '../types';
 import { playAlert, playSuccess, playTap } from '../utils/soundEffects';
+import { compressImage } from '../utils/compressImage';
 
 interface NutricionViewProps {
   proteinGrams: number;
@@ -100,13 +101,8 @@ export function NutricionView({
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        void runGeminiAnalysis(reader.result, file.type || 'image/jpeg');
-      }
-    };
-    reader.readAsDataURL(file);
+    void compressImage(file).then(({ dataUrl, mimeType }) => runGeminiAnalysis(dataUrl, mimeType));
+    e.target.value = '';
   };
 
   const handleUseSampleMeal = async () => {
@@ -115,13 +111,8 @@ export function NutricionView({
     try {
       const res = await fetch(SAMPLE_MEAL_IMAGE_PATH);
       const blob = await res.blob();
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        if (typeof reader.result === 'string') {
-          void runGeminiAnalysis(reader.result, blob.type || 'image/jpeg');
-        }
-      };
-      reader.readAsDataURL(blob);
+      const { dataUrl, mimeType } = await compressImage(blob);
+      void runGeminiAnalysis(dataUrl, mimeType);
     } catch {
       setIsAnalyzing(false);
       setAnalysisError('No se pudo cargar la foto de ejemplo.');

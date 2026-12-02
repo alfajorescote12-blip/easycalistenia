@@ -11,7 +11,7 @@ const PORT = 3000;
 
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
+  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY' || apiKey === 'PEGA_TU_CLAVE') {
     return null;
   }
   return new GoogleGenAI({
@@ -24,6 +24,26 @@ function getGeminiClient(): GoogleGenAI | null {
   });
 }
 
+// Modelo configurable: GEMINI_MODEL en .env. Si el modelo principal no existe
+// para tu clave, se prueba el de respaldo.
+const PRIMARY_MODEL = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
+const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.8-flash';
+
+async function generateWithFallback(
+  ai: GoogleGenAI,
+  request: Omit<Parameters<GoogleGenAI['models']['generateContent']>[0], 'model'>,
+) {
+  try {
+    return await ai.models.generateContent({ ...request, model: PRIMARY_MODEL });
+  } catch (error) {
+    const msg = error instanceof Error ? error.message : String(error);
+    const notFound = /not.?found|404|not supported|unknown model/i.test(msg);
+    if (!notFound || FALLBACK_MODEL === PRIMARY_MODEL) throw error;
+    console.warn(`Modelo ${PRIMARY_MODEL} no disponible; usando ${FALLBACK_MODEL}.`);
+    return await ai.models.generateContent({ ...request, model: FALLBACK_MODEL });
+  }
+}
+
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: '12mb' }));
@@ -33,7 +53,7 @@ async function startServer() {
       const ai = getGeminiClient();
       if (!ai) {
         res.status(503).json({
-          error: 'GEMINI_API_KEY no está configurada en los secretos del entorno.',
+          error: 'Falta la clave de Gemini: pégala en el archivo .env (GEMINI_API_KEY) y reinicia la app.',
         });
         return;
       }
@@ -64,8 +84,7 @@ async function startServer() {
         .filter(Boolean)
         .join('\n');
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
+      const response = await generateWithFallback(ai, {
         contents: {
           parts: [
             {
@@ -149,7 +168,7 @@ async function startServer() {
       const ai = getGeminiClient();
       if (!ai) {
         res.status(503).json({
-          error: 'GEMINI_API_KEY no está configurada en los secretos del entorno.',
+          error: 'Falta la clave de Gemini: pégala en el archivo .env (GEMINI_API_KEY) y reinicia la app.',
         });
         return;
       }
@@ -191,8 +210,7 @@ async function startServer() {
         : message.trim();
 
       const { ThinkingLevel } = await import('@google/genai');
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
+      const response = await generateWithFallback(ai, {
         contents,
         config: {
           systemInstruction,
